@@ -1,0 +1,28 @@
+Olive Branch Bakes — Variant Card
+
+## Selected Rules
+
+### Seasonal Item
+- Item: Sweet potato pie
+- Size: 9 inch
+- Price: $21.00
+- Season: November 1 through December 31
+
+### Operations Rule
+- Rule ID: O1 — Pie Capacity
+- Maximum: 12 pies per pickup date
+- Behavior: Reject orders that exceed the remaining pie capacity.
+- Display the number of pies remaining for the selected pickup date.
+
+### Pricing Rule
+- Rule ID: P5 — Plan Ahead
+- Early-order discount: $0.50 off each pie and cake.
+- Requirement: Order must be placed at least 7 days before pickup.
+- Rush fee: $5.00 for orders placed less than 48 hours before pickup.
+
+## General Pricing Settings
+- Tax rate: 8.5%
+- Money type: decimal
+- Discounts apply before fees.
+- Tax applies to the discounted subtotal plus fees.
+- Round totals to cents when displaying or saving them.

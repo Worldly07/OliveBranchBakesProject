@@ -24,6 +24,65 @@ namespace OliveBranchBakesProject.Services
             Orders = new List<Order>();
             OrderItems = new List<OrderItem>();
         }
+        public List<Product> GetProductsByCategory(string category)
+        {
+            List<Product> matchingProducts = new List<Product>();
+
+            foreach (Product product in Products)
+            {
+                if (product.Category == category && product.IsAvailable)
+                {
+                    if (product.SeasonStart == DateTime.MinValue ||
+                        (product.SeasonStart <= DateTime.Today &&
+                         product.SeasonEnd >= DateTime.Today))
+                    {
+                        matchingProducts.Add(product);
+                    }
+                }
+            }
+
+            return matchingProducts;
+        }
+        public List<Product> GetAvailableSeasonalProducts()
+        {
+            List<Product> seasonalProducts = new List<Product>();
+
+            foreach (Product product in Products)
+            {
+                if (product.SeasonStart <= DateTime.Today &&
+                    product.SeasonEnd >= DateTime.Today &&
+                    product.IsAvailable)
+                {
+                    seasonalProducts.Add(product);
+                }
+            }
+
+            return seasonalProducts;
+        }
+            public List<Product> GetMenuProducts()
+        {
+            List<Product> menuProducts = new List<Product>();
+
+            foreach (Product product in Products)
+            {
+                if (product.IsAvailable)
+                {
+                    if (product.SeasonStart == DateTime.MinValue ||
+                        (product.SeasonStart <= DateTime.Today &&
+                         product.SeasonEnd >= DateTime.Today))
+                    {
+                        menuProducts.Add(product);
+                    }
+                }
+            }
+
+            return menuProducts;
+        }
+        
+        
+
+
+
 
         public void Save()
         {
@@ -80,8 +139,11 @@ namespace OliveBranchBakesProject.Services
             Products.Add(new Product { ProductId = 15, ProductName = "Vanilla Cupcakes", Description = "Package of vanilla cupcakes", Price = 18.00m, Category = "Cakes", IsAvailable = true });
 
             // Seasonal menu item
-            Products.Add(new Product { ProductId = 16, ProductName = "Sweet Potato Pie", Description = "Nine-inch seasonal sweet potato pie", Price = 21.00m, Category = "Pies", IsAvailable = true });
-
+            Products.Add(new Product { ProductId = 16, ProductName = "Sweet Potato Pie", Description = "Nine-inch seasonal sweet potato pie", Price = 21.00m, Category = "Pies", IsAvailable = true,
+            SeasonStart = new DateTime(DateTime.Today.Year, 11, 1),
+                SeasonEnd = new DateTime(DateTime.Today.Year, 12, 31)
+            });
+          
             // Customers
             Customers.Add(new Customer("1", "Olivia Smith", "olivia@example.com", "555-123-4567"));
             Customers.Add(new Customer("2", "James Brown", "james@example.com", "555-234-5678"));
